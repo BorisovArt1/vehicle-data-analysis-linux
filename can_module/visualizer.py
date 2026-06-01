@@ -1,0 +1,46 @@
+import os
+from matplotlib.backends.backend_pdf import PdfPages
+import matplotlib.pyplot as plt
+
+def add_can_report_pages(pdf, df):
+    plt.figure(figsize=(12, 5))
+    plt.plot(df["timestamp"], df["speed_kmh"])
+    plt.xlabel("Время")
+    plt.ylabel("Скорость, км/ч")
+    plt.title("CAN: скорость автомобиля")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    pdf.savefig()
+    plt.close()
+
+    plt.figure(figsize=(12, 5))
+    plt.plot(df["timestamp"], df["rpm"])
+    plt.xlabel("Время")
+    plt.ylabel("RPM")
+    plt.title("CAN: обороты двигателя")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    pdf.savefig()
+    plt.close()
+
+    plt.figure(figsize=(12, 5))
+    plt.plot(df["timestamp"], df["steering_angle"])
+    plt.xlabel("Время")
+    plt.ylabel("Угол руля, градусы")
+    plt.title("CAN: угол поворота руля")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    pdf.savefig()
+    plt.close()
+
+    plt.figure(figsize=(12, 5))
+    plt.plot(df["timestamp"], df["coolant_temp"], label="Температура ОЖ")
+    plt.plot(df["timestamp"], df["throttle_percent"], label="Дроссель, %")
+    plt.xlabel("Время")
+    plt.ylabel("Значение")
+    plt.title("CAN: параметры двигателя")
+    plt.legend()
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    pdf.savefig()
+    plt.close()
